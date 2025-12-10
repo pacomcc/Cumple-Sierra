@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>FELIZ CUMPLEAÑOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Estilos -->
+  <style>
+    :root {
+      --bg: #f5efe6;        /* beige suave */
+      --bg-light: #faf5ee;  /* beige más claro */
+      --card-bg: #ffffff;   /* blanco roto */
+      --text: #222222;      /* texto negro suave */
+      --accent: #c7a17a;    /* toque dorado/beige */
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* Fondo que cambia con fotos 1,2,3 */
+    .body-bg-slideshow {
+      animation: bgSlide 18s infinite ease-in-out;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    @keyframes bgSlide {
+      0%, 33%   { background-image: url('1.jpg'); }
+      34%, 66%  { background-image: url('2.jpg'); }
+      67%, 100% { background-image: url('3.jpg'); }
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    /* Tarjeta principal */
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Pantalla de login */
+    #login-screen {
+      text-align: center;
+    }
+
+    input[type="password"], input[type="date"] {
+      padding: 10px 12px;
+      font-size: 14px;
+      border-radius: 999px;
+      border: 1px solid #ddd;
+      outline: none;
+      min-width: 200px;
+      background: #fafafa;
+    }
+
+    input[type="password"]:focus,
+    input[type="date"]:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    /* Navegación (pestañas) */
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .tab-button {
+      background: transparent;
+      border-radius: 999px 999px 0 0;
+      border: none;
+      padding: 10px 16px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      color: #666;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tab-button.active {
+      color: var(--text);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Contenido Nosotros */
+    .nosotros-text {
+      line-height: 1.6;
+      font-size: 0.95rem;
+      text-align: left;
+      max-width: 700px;
+      margin: 0 auto;
+      white-space: pre-line; /* respeta saltos de línea */
+    }
+
+    /* Bonos */
+    .bonos-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .bono-card {
+      background: var(--bg-light);
+      border-radius: 14px;
+      padding: 16px 16px 18px;
+      text-align: left;
+    }
+
+    .bono-title {
+      font-weight: 500;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .bono-description {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    .bono-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 0.85rem;
+    }
+
+    .bono-footer label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #666;
+    }
+
+    .bono-footer button {
+      align-self: flex-start;
+    }
+
+    /* Galería */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .gallery-item {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background-color: #ddd;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.25s ease-out;
+    }
+
+    .gallery-item img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #lightbox-img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    /* Mensaje de error login */
+    #error-message {
+      color: #b33a3a;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 18px;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+
+  <!-- jsPDF desde CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+
+<body class="body-bg-slideshow">
+  <div class="page">
+    <h1>FELIZ CUMPLEAÑOS</h1>
+    <div class="subtitle">Una pequeña sorpresa solo para ti</div>
+
+    <!-- Pantalla de login -->
+    <div class="card" id="login-screen">
+      <p>Esta página es solo para ti. Introduce la contraseña para entrar.</p>
+      <div style="margin-top: 16px;">
+        <input type="password" id="password-input" placeholder="Contraseña">
+        <button id="login-button">Entrar</button>
+      </div>
+      <p id="error-message" style="display: none;">Contraseña incorrecta</p>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="card" id="main-content" style="display: none;">
+      <!-- Navegación por pestañas -->
+      <nav class="tabs-nav">
+        <button class="tab-button active" data-tab="nosotros">Nosotros</button>
+        <button class="tab-button" data-tab="bonos">Bonos</button>
+        <button class="tab-button" data-tab="galeria">Galería</button>
+      </nav>
+
+      <!-- Pestaña: Nosotros -->
+      <section class="tab-content active" id="tab-nosotros">
+        <h2>Nosotros</h2>
+        <p class="nosotros-text">
+Nuestra historia empezó en 2019, casi sin darnos cuenta, justo cuando la vida decidió ponernos a prueba desde el principio: un Erasmus de un año para ella y, poco después, una pandemia que paró el mundo. Aun así, supimos mantenernos cerca incluso en la distancia. Lo que muchos hubieran visto como obstáculos, nosotros lo convertimos en motivos para seguir.
+
+El destino, caprichoso pero generoso, quiso que yo acabara estudiando en Sevilla, la ciudad donde ella vivía. Y desde entonces nuestros caminos, que ya eran uno, se entrelazaron aún más.
+
+Con los años han llegado momentos difíciles, de esos que tambalean, pero también de esos en los que uno descubre la fuerza que tiene al tener al otro al lado. Los superamos juntos, siempre con apoyo, fuerza y empatía.
+
+También han sido años de miles de pequeños instantes: viajes, risas, aprendizajes, descubrimientos, mundos nuevos que conocimos de la mano. Hemos crecido, cambiado y avanzado, pero siempre juntos.
+
+Ahora, seis años después, nuestras vidas siguen de la mano. Empezamos a construir nuestro futuro profesional, preparándonos para ese salto que muy pronto daremos, la nueva vida con la que llevamos soñando tanto tiempo. Y lo más bonito de todo es saber que, pase lo que pase, seguimos caminando en la misma dirección.
+
+Porque esto, lo nuestro, es solo el principio.
+        </p>
+      </section>
+
+      <!-- Pestaña: Bonos -->
+      <section class="tab-content" id="tab-bonos">
+        <h2>Bonos</h2>
+        <p style="font-size: 0.9rem; color: #555;">
+Elige una fecha para cada bono y se generará un vale en PDF para que lo guardes.
+        </p>
+
+        <div class="bonos-container">
+          <!-- Bono 1 -->
+          <div class="bono-card">
+            <div class="bono-title">Bono 1: Cena romántica</div>
+            <div class="bono-description">
+              Una cena especial preparada por mí, con lo que tú elijas.
+            </div>
+            <div class="bono-footer">
+              <label>
+                Fecha para usarlo
+                <input type="date" class="bono-date"
+                       data-bono="Cena romántica"
+                       data-descripcion="Una cena especial preparada por mí, con lo que tú elijas.">
+              </label>
+              <button class="redeem-button"
+                      data-bono="Cena romántica"
+                      data-descripcion="Una cena especial preparada por mí, con lo que tú elijas.">
+                Generar bono en PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Bono 2 -->
+          <div class="bono-card">
+            <div class="bono-title">Bono 2: Día de spa en casa</div>
+            <div class="bono-description">
+              Masaje, mascarillas y relax total todo el día.
+            </div>
+            <div class="bono-footer">
+              <label>
+                Fecha para usarlo
+                <input type="date" class="bono-date"
+                       data-bono="Día de spa en casa"
+                       data-descripcion="Masaje, mascarillas y relax total todo el día.">
+              </label>
+              <button class="redeem-button"
+                      data-bono="Día de spa en casa"
+                      data-descripcion="Masaje, mascarillas y relax total todo el día.">
+                Generar bono en PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Bono 3 -->
+          <div class="bono-card">
+            <div class="bono-title">Bono 3: Plan sorpresa</div>
+            <div class="bono-description">
+              Un plan secreto organizado por mí solo para ti.
+            </div>
+            <div class="bono-footer">
+              <label>
+                Fecha para usarlo
+                <input type="date" class="bono-date"
+                       data-bono="Plan sorpresa"
+                       data-descripcion="Un plan secreto organizado por mí solo para ti.">
+              </label>
+              <button class="redeem-button"
+                      data-bono="Plan sorpresa"
+                      data-descripcion="Un plan secreto organizado por mí solo para ti.">
+                Generar bono en PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pestaña: Galería -->
+      <section class="tab-content" id="tab-galeria">
+        <h2>Galería</h2>
+        <p style="font-size: 0.9rem; color: #555;">
+Aquí podrás ver algunas de nuestras fotos favoritas.
+        </p>
+
+        <div class="gallery-grid">
+          <!-- 1 a 26 -->
+          <div class="gallery-item"><img src="1.jpg" alt="Foto 1"></div>
+          <div class="gallery-item"><img src="2.jpg" alt="Foto 2"></div>
+          <div class="gallery-item"><img src="3.jpg" alt="Foto 3"></div>
+          <div class="gallery-item"><img src="4.jpg" alt="Foto 4"></div>
+          <div class="gallery-item"><img src="5.jpg" alt="Foto 5"></div>
+          <div class="gallery-item"><img src="6.jpg" alt="Foto 6"></div>
+          <div class="gallery-item"><img src="7.jpg" alt="Foto 7"></div>
+          <div class="gallery-item"><img src="8.jpg" alt="Foto 8"></div>
+          <div class="gallery-item"><img src="9.jpg" alt="Foto 9"></div>
+          <div class="gallery-item"><img src="10.jpg" alt="Foto 10"></div>
+          <div class="gallery-item"><img src="11.jpg" alt="Foto 11"></div>
+          <div class="gallery-item"><img src="12.jpg" alt="Foto 12"></div>
+          <div class="gallery-item"><img src="13.jpg" alt="Foto 13"></div>
+          <div class="gallery-item"><img src="14.jpg" alt="Foto 14"></div>
+          <div class="gallery-item"><img src="15.jpg" alt="Foto 15"></div>
+          <div class="gallery-item"><img src="16.jpg" alt="Foto 16"></div>
+          <div class="gallery-item"><img src="17.jpg" alt="Foto 17"></div>
+          <div class="gallery-item"><img src="18.jpg" alt="Foto 18"></div>
+          <div class="gallery-item"><img src="19.jpg" alt="Foto 19"></div>
+          <div class="gallery-item"><img src="20.jpg" alt="Foto 20"></div>
+          <div class="gallery-item"><img src="21.jpg" alt="Foto 21"></div>
+          <div class="gallery-item"><img src="22.jpg" alt="Foto 22"></div>
+          <div class="gallery-item"><img src="23.jpg" alt="Foto 23"></div>
+          <div class="gallery-item"><img src="24.jpg" alt="Foto 24"></div>
+          <div class="gallery-item"><img src="25.jpg" alt="Foto 25"></div>
+          <div class="gallery-item"><img src="26.jpg" alt="Foto 26"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Lightbox para ver fotos en grande -->
+  <div id="lightbox">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <!-- Lógica JS -->
+  <script>
+    // ===== Contraseña =====
+    const PASSWORD = "SierrayPaco21";
+
+    const loginButton = document.getElementById("login-button");
+    const passwordInput = document.getElementById("password-input");
+    const loginScreen = document.getElementById("login-screen");
+    const mainContent = document.getElementById("main-content");
+    const errorMessage = document.getElementById("error-message");
+
+    loginButton.addEventListener("click", () => {
+      if (passwordInput.value === PASSWORD) {
+        loginScreen.style.display = "none";
+        mainContent.style.display = "block";
+        errorMessage.style.display = "none";
+      } else {
+        errorMessage.style.display = "block";
+      }
+    });
+
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        loginButton.click();
+      }
+    });
+
+    // ===== Pestañas =====
+    const tabButtons = document.querySelectorAll(".tab-button");
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    tabButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const tab = button.getAttribute("data-tab");
+
+        tabButtons.forEach(b => b.classList.remove("active"));
+        tabContents.forEach(c => c.classList.remove("active"));
+
+        button.classList.add("active");
+        document.getElementById("tab-" + tab).classList.add("active");
+      });
+    });
+
+    // ===== Bonos: generar PDF con jsPDF =====
+    const { jsPDF } = window.jspdf;
+    const redeemButtons = document.querySelectorAll(".redeem-button");
+
+    redeemButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const bonoNombre = button.getAttribute("data-bono");
+        const bonoDescripcion = button.getAttribute("data-descripcion");
+        const dateInput = document.querySelector(
+          '.bono-date[data-bono="' + bonoNombre + '"]'
+        );
+        const fecha = dateInput.value;
+
+        if (!fecha) {
+          alert("Por favor, elige una fecha para este bono.");
+          return;
+        }
+
+        const doc = new jsPDF();
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(18);
+        doc.text("Bono: " + bonoNombre, 20, 30);
+
+        doc.setFontSize(12);
+        doc.text("Descripción:", 20, 45);
+        const splitDesc = doc.splitTextToSize(bonoDescripcion, 170);
+        doc.text(splitDesc, 20, 52);
+
+        doc.setFontSize(12);
+        doc.text("Fecha para disfrutarlo: " + fecha, 20, 80);
+
+        doc.setFontSize(10);
+        doc.text("Con cariño, tu regalador oficial de momentos bonitos.", 20, 100);
+
+        const fileName = "Bono_" + bonoNombre.replace(/\s+/g, "_") + "_" + fecha + ".pdf";
+        doc.save(fileName);
+      });
+    });
+
+    // ===== Lightbox galería =====
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    document.querySelectorAll(".gallery-item img").forEach(img => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightbox.style.display = "flex";
+      });
+    });
+
+    lightbox.addEventListener("click", () => {
+      lightbox.style.display = "none";
+    });
+  </script>
+</body>
+</html>
+
+
